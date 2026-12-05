@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Как пользователи IT Resume активировались и возвращались после первого входа. Учебный SQL-проект Simulative.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Активация и удержание пользователей IT Resume</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./daily-data.js" defer></script>
+  <script src="./chart-views.js" defer></script>
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="./" data-overview>IT Resume</a>
+      <span class="project-label">Учебный проект Simulative</span>
+    </div>
+  </header>
+
+  <main class="shell content detail" id="main" tabindex="-1">
+    <a class="back-link" href="./" data-overview>К общему дашборду</a>
+    <h1 id="card-title">Настройки карточки</h1>
+    <form class="filters" id="filters" aria-label="Фильтры карточки">
+      <fieldset>
+        <legend>Даты регистрации</legend>
+        <div class="date-fields">
+          <label>С <input type="date" id="date-start" required></label>
+          <label>По <input type="date" id="date-end" required></label>
+          <button type="submit" class="action primary">Применить</button>
+        </div>
+      </fieldset>
+      <label class="segment-filter">Первый вход
+        <select id="segment"><option value="all">Все активированные</option></select>
+      </label>
+      <label class="chart-setting" id="chart-setting" hidden><span></span><select id="chart-option"></select></label>
+      <button type="reset" class="action" id="reset">Сбросить</button>
+    </form>
+    <p id="filter-status" class="filter-status" role="status"></p>
+    <noscript><p class="note">Включи JavaScript, чтобы увидеть графики и таблицу.</p></noscript>
+    <article class="card detail-card" id="chart-detail"></article>
+    <aside class="note" id="sample-note" hidden></aside>
+  </main>
+  <footer class="shell site-source">
+    Самостоятельная учебная работа для портфолио. Источник данных: дневные агрегаты из учебной базы <a href="https://simulative.ru/">Simulative</a>.
+  </footer>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>
