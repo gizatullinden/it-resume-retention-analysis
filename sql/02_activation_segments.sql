@@ -25,7 +25,8 @@ activation AS (
             WHEN fe.first_entry_date - ur.reg_date = 0          THEN '0 дней'
             WHEN fe.first_entry_date - ur.reg_date BETWEEN 1 AND 3 THEN '1–3 дня'
             WHEN fe.first_entry_date - ur.reg_date BETWEEN 4 AND 7 THEN '4–7 дней'
-            ELSE 'более 7 дней'
+            WHEN fe.first_entry_date - ur.reg_date > 7           THEN 'более 7 дней'
+            ELSE 'вход до даты регистрации'
         END AS activation_segment
     FROM user_reg ur
     LEFT JOIN first_entry fe

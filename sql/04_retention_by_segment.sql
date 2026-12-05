@@ -1,5 +1,6 @@
 -- Шаг 4. Rolling retention на 7-й и 30-й день по сегментам активации.
 -- Вопрос: удерживаются ли лучше те, кто зашёл сразу после регистрации?
+-- Вход до даты регистрации выделяется в отдельную строку, если аномалия встретилась.
 
 WITH user_reg AS (
     SELECT
@@ -25,7 +26,8 @@ activation AS (
             WHEN fe.first_entry_date - ur.reg_date = 0             THEN '0 дней'
             WHEN fe.first_entry_date - ur.reg_date BETWEEN 1 AND 3 THEN '1–3 дня'
             WHEN fe.first_entry_date - ur.reg_date BETWEEN 4 AND 7 THEN '4–7 дней'
-            ELSE 'более 7 дней'
+            WHEN fe.first_entry_date - ur.reg_date > 7            THEN 'более 7 дней'
+            ELSE 'вход до даты регистрации'
         END AS activation_segment
     FROM user_reg ur
     JOIN first_entry fe
